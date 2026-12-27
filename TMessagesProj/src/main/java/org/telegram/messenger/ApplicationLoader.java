@@ -565,6 +565,7 @@ public class ApplicationLoader extends Application {
     }
 
     private static void startPushServiceInternal() {
+        if (PrivateMode.silentMessages()) return;
         if (PushListenerController.getProvider().hasServices()) {
             return;
         }
