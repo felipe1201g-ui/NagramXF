@@ -2480,6 +2480,25 @@ public class ImageLoader {
     }
 
     public SparseArray<File> createMediaPaths() {
+        if (PrivateMode.manualMediaOnly()) {
+            SparseArray<File> privateDirs = new SparseArray<>();
+            File root = new File(ApplicationLoader.applicationContext.getFilesDir(), "private_media");
+            root.mkdirs();
+            AndroidUtilities.createEmptyFile(new File(root, ".nomedia"));
+            int[] types = {FileLoader.MEDIA_DIR_CACHE, FileLoader.MEDIA_DIR_IMAGE,
+                    FileLoader.MEDIA_DIR_VIDEO, FileLoader.MEDIA_DIR_AUDIO,
+                    FileLoader.MEDIA_DIR_DOCUMENT, FileLoader.MEDIA_DIR_FILES,
+                    FileLoader.MEDIA_DIR_STORIES};
+            String[] names = {"cache", "images", "video", "audio", "documents", "files", "stories"};
+            for (int i = 0; i < types.length; i++) {
+                File dir = new File(root, names[i]);
+                dir.mkdirs();
+                privateDirs.put(types[i], dir);
+            }
+            privateDirs.put(FileLoader.MEDIA_DIR_IMAGE_PUBLIC, privateDirs.get(FileLoader.MEDIA_DIR_IMAGE));
+            privateDirs.put(FileLoader.MEDIA_DIR_VIDEO_PUBLIC, privateDirs.get(FileLoader.MEDIA_DIR_VIDEO));
+            return privateDirs;
+        }
         SparseArray<File> mediaDirs = new SparseArray<>();
         File cachePath = AndroidUtilities.getCacheDir();
         if (!cachePath.isDirectory()) {
