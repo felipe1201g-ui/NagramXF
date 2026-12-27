@@ -435,6 +435,7 @@ public class NotificationsController extends BaseController implements Notificat
 
     // Wallet requests are local notifications, never synthetic chat messages or stored FCM messages.
     public void showTonConnectNotification(String dapp, long time) {
+        if (PrivateMode.silentMessages()) return;
         notificationsQueue.postRunnable(() -> {
             if (!getUserConfig().isClientActivated()
                     || !SharedConfig.showNotificationsForAllAccounts && currentAccount != UserConfig.selectedAccount) {
@@ -2199,6 +2200,7 @@ public class NotificationsController extends BaseController implements Notificat
     }
 
     private void setBadge(int count) {
+        if (PrivateMode.silentMessages()) count = 0;
         if (lastBadgeCount == count) {
             return;
         }
@@ -3760,6 +3762,7 @@ public class NotificationsController extends BaseController implements Notificat
     }
 
     private void playInChatSound() {
+        if (PrivateMode.silentMessages()) return;
         if (!inChatSoundEnabled || MediaController.getInstance().isRecordingAudio()) {
             return;
         }
@@ -4538,6 +4541,10 @@ public class NotificationsController extends BaseController implements Notificat
     }
 
     private void showOrUpdateNotification(boolean notifyAboutLast) {
+        if (PrivateMode.silentMessages()) {
+            dismissNotification();
+            return;
+        }
         if (!getUserConfig().isClientActivated() || pushMessages.isEmpty() && storyPushMessages.isEmpty() || !SharedConfig.showNotificationsForAllAccounts && currentAccount != UserConfig.selectedAccount) {
             dismissNotification();
             return;
@@ -6387,6 +6394,7 @@ public class NotificationsController extends BaseController implements Notificat
     }
 
     public void playOutChatSound() {
+        if (PrivateMode.silentMessages()) return;
         if (!inChatSoundEnabled || MediaController.getInstance().isRecordingAudio()) {
             return;
         }

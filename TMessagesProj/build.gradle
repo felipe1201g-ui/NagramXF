@@ -220,7 +220,7 @@ android {
         buildConfigField 'boolean', 'DEBUG_PRIVATE_VERSION', 'false'
         buildConfigField 'boolean', 'BUNDLE', 'false'
         buildConfigField 'boolean', 'CANARY', 'false'
-        manifestPlaceholders.launcherIcon = '@mipmap/ic_launcher_nxf_duet'
+        manifestPlaceholders.launcherIcon = '@drawable/ic_calculadora_launcher'
 
         externalNativeBuild {
             cmake {
@@ -278,7 +278,7 @@ android {
         staging {
             if (canaryBranding) {
                 buildConfigField 'boolean', 'CANARY', 'true'
-                manifestPlaceholders.launcherIcon = '@mipmap/ic_launcher_nxf_canary'
+                manifestPlaceholders.launcherIcon = '@drawable/ic_calculadora_launcher'
             }
             debuggable = false
             jniDebuggable = false

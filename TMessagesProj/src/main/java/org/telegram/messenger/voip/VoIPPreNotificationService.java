@@ -397,6 +397,7 @@ public class VoIPPreNotificationService { // } extends Service implements AudioM
 //    public static Intent pendingNotificationService;
 
     public static void show(Context context, Intent intent, TL_phone.PhoneCall call) {
+        if (org.telegram.messenger.PrivateMode.silentMessages()) return;
         FileLog.d("VoIPPreNotification.show()");
 
         if (call == null || intent == null) {

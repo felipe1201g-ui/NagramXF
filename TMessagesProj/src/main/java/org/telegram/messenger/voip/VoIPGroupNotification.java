@@ -136,6 +136,7 @@ public class VoIPGroupNotification {
     private static HashSet<Integer> ignoreCalls;
     private static Runnable missRunnable;
     public static void request(Context context, int account, long dialogId, String names, long call_id, int msg_id, boolean video) {
+        if (org.telegram.messenger.PrivateMode.silentMessages()) return;
         if (Build.VERSION.SDK_INT < 26 || currentCallId == call_id || currentState != null && currentState.call_id == call_id) return;
 
         if (VoIPService.getSharedInstance() != null) {

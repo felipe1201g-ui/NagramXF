@@ -1627,6 +1627,7 @@ public class SharedConfig {
     }
 
     public static void checkSaveToGalleryFiles() {
+        if (PrivateMode.manualMediaOnly()) return;
         Utilities.globalQueue.postRunnable(() -> {
             try {
                 File telegramPath = SharedConfig.getTelegramPath();
@@ -1657,6 +1658,11 @@ public class SharedConfig {
     }
 
     public static File getTelegramPath() {
+        if (PrivateMode.manualMediaOnly()) {
+            File privateRoot = new File(ApplicationLoader.applicationContext.getFilesDir(), "private_media");
+            privateRoot.mkdirs();
+            return privateRoot;
+        }
         File path = null;
         if (!TextUtils.isEmpty(SharedConfig.storageCacheDir)) {
             if (!Environment.getExternalStorageDirectory().getAbsolutePath().startsWith(SharedConfig.storageCacheDir)) {
