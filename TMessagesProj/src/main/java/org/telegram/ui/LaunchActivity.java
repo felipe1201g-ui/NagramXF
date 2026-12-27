@@ -530,7 +530,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
         getWindow().setBackgroundDrawable(new ActivityWindowEmptyBackgroundDrawable());
         getWindow().setFormat(PixelFormat.OPAQUE);
 
-        // Preserve the previous customized build: ordinary screens remain capturable.
+        // Preserve the previous customized build: ordinary screens remain capturable, as before.
         flagSecureReason = new FlagSecureReason(getWindow(), () -> false);
         flagSecureReason.attach();
         // Keep the app preview hidden in Android Overview, as in the previous build.
