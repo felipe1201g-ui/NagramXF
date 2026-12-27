@@ -452,6 +452,20 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
     }
 
     private FrameMetricsOverlayView frameMetricsOverlayView;
+    private CalculatorGateDialog calculatorGate;
+    private boolean calculatorUnlocked;
+
+    private void showCalculatorGate() {
+        if (calculatorUnlocked || isFinishing() || isDestroyed() || frameLayout == null) return;
+        frameLayout.setVisibility(View.INVISIBLE);
+        if (calculatorGate == null) {
+            calculatorGate = new CalculatorGateDialog(this, () -> {
+                calculatorUnlocked = true;
+                if (frameLayout != null) frameLayout.setVisibility(View.VISIBLE);
+            });
+        }
+        if (!calculatorGate.isShowing()) calculatorGate.show();
+    }
 
     private AssetManager iconsAsset;
     private IconsResources customResources;
@@ -7738,6 +7752,9 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
 
     @Override
     protected void onPause() {
+        calculatorUnlocked = false;
+        if (frameLayout != null) frameLayout.setVisibility(View.INVISIBLE);
+        if (calculatorGate != null) calculatorGate.reset();
         super.onPause();
         isResumed = false;
         WidgetMedia.onAppPaused(true);
@@ -8163,6 +8180,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
         //if (refreshRateController != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
         //    refreshRateController.start();
         //}
+        showCalculatorGate();
     }
 
     public static Runnable whenResumed;
