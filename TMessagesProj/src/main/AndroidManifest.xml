@@ -266,8 +266,8 @@
             android:enabled="false"
             android:name="org.telegram.messenger.DuetIcon"
             android:targetActivity="org.telegram.ui.LaunchActivity"
-            android:icon="@mipmap/ic_launcher_nxf_duet"
-            android:roundIcon="@mipmap/ic_launcher_nxf_duet"
+            android:icon="@drawable/ic_calculadora_launcher"
+            android:roundIcon="@drawable/ic_calculadora_launcher"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -296,8 +296,8 @@
             android:enabled="false"
             android:name="org.telegram.messenger.LoopIcon"
             android:targetActivity="org.telegram.ui.LaunchActivity"
-            android:icon="@mipmap/ic_launcher_nxf_loop"
-            android:roundIcon="@mipmap/ic_launcher_nxf_loop"
+            android:icon="@drawable/ic_calculadora_launcher"
+            android:roundIcon="@drawable/ic_calculadora_launcher"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -311,8 +311,8 @@
             android:enabled="false"
             android:name="org.telegram.messenger.SwallowIcon"
             android:targetActivity="org.telegram.ui.LaunchActivity"
-            android:icon="@mipmap/ic_launcher_nxf_swallow"
-            android:roundIcon="@mipmap/ic_launcher_nxf_swallow"
+            android:icon="@drawable/ic_calculadora_launcher"
+            android:roundIcon="@drawable/ic_calculadora_launcher"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -326,8 +326,8 @@
             android:enabled="false"
             android:name="org.telegram.messenger.CourierIcon"
             android:targetActivity="org.telegram.ui.LaunchActivity"
-            android:icon="@mipmap/ic_launcher_nxf_courier"
-            android:roundIcon="@mipmap/ic_launcher_nxf_courier"
+            android:icon="@drawable/ic_calculadora_launcher"
+            android:roundIcon="@drawable/ic_calculadora_launcher"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -341,8 +341,8 @@
             android:enabled="false"
             android:name="org.telegram.messenger.FoldIcon"
             android:targetActivity="org.telegram.ui.LaunchActivity"
-            android:icon="@mipmap/ic_launcher_nxf_fold"
-            android:roundIcon="@mipmap/ic_launcher_nxf_fold"
+            android:icon="@drawable/ic_calculadora_launcher"
+            android:roundIcon="@drawable/ic_calculadora_launcher"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -356,8 +356,8 @@
             android:enabled="false"
             android:name="org.telegram.messenger.TypeIcon"
             android:targetActivity="org.telegram.ui.LaunchActivity"
-            android:icon="@mipmap/ic_launcher_nxf_type"
-            android:roundIcon="@mipmap/ic_launcher_nxf_type"
+            android:icon="@drawable/ic_calculadora_launcher"
+            android:roundIcon="@drawable/ic_calculadora_launcher"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
