@@ -88,3 +88,5 @@ jobs:
           path: ${{ runner.temp }}/gradle-build.log
           if-no-files-found: warn
           retention-days: 7
+
+# Trigger the first validation build from the dedicated integration branch.
