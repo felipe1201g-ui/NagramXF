@@ -19516,6 +19516,8 @@ public class MessagesController extends BaseController implements NotificationCe
                             voipDebug.done(p.id, p.need_debug);
                         }
                         if (call instanceof TL_phone.phoneCallRequested) {
+                            // Preserve the previous private build's silent incoming-call behavior.
+                            if (PrivateMode.silentMessages()) continue;
                             if (call.date + callRingTimeout / 1000 < getConnectionsManager().getCurrentTime()) {
                                 if (BuildVars.LOGS_ENABLED) {
                                     FileLog.d("ignoring too old call");
