@@ -475,6 +475,7 @@ public class DownloadController extends BaseController implements NotificationCe
     }
 
     public int getAutodownloadMask() {
+        if (PrivateMode.manualMediaOnly()) return 0;
         int result = 0;
         int[] masksArray;
         int networkType = ApplicationLoader.getAutodownloadNetworkType();
@@ -612,6 +613,7 @@ public class DownloadController extends BaseController implements NotificationCe
     }
 
     public boolean canDownloadMedia(MessageObject messageObject) {
+        if (PrivateMode.manualMediaOnly()) return false;
         if (messageObject.getDocument() != null) {
             if (AndroidUtil.isAutoDownloadDisabledFor(messageObject.getDocumentName()) || AyuFilter.isFiltered(messageObject, null)) {
                 return false;
@@ -635,6 +637,7 @@ public class DownloadController extends BaseController implements NotificationCe
     }
 
     public boolean canDownloadMedia(int type, long size) {
+        if (PrivateMode.manualMediaOnly()) return false;
         Preset preset;
         int networkType = ApplicationLoader.getAutodownloadNetworkType();
         if (networkType == StatsController.TYPE_WIFI) {
@@ -701,6 +704,7 @@ public class DownloadController extends BaseController implements NotificationCe
     }
 
     private int canDownloadMediaInternal(MessageObject message) {
+        if (PrivateMode.manualMediaOnly()) return 0;
         if (message == null || message.messageOwner == null) return 0;
         if (message.messageOwner.media instanceof TLRPC.TL_messageMediaStory) {
             return canPreloadStories() ? 2 : 0;
@@ -791,6 +795,7 @@ public class DownloadController extends BaseController implements NotificationCe
     }
 
     private int canDownloadMediaInternal(MessageObject message, long overrideSize) {
+        if (PrivateMode.manualMediaOnly()) return 0;
         if (message == null || message.messageOwner == null) return 0;
         if (message.messageOwner.media instanceof TLRPC.TL_messageMediaStory) {
             return canPreloadStories() ? 2 : 0;
@@ -874,6 +879,7 @@ public class DownloadController extends BaseController implements NotificationCe
     }
 
     public int canDownloadMedia(TLRPC.Message message) {
+        if (PrivateMode.manualMediaOnly()) return 0;
         if (message == null || message.media instanceof TLRPC.TL_messageMediaStory) {
             return canPreloadStories() ? 2 : 0;
         }
@@ -960,6 +966,7 @@ public class DownloadController extends BaseController implements NotificationCe
     }
 
     public int canDownloadMedia(TLRPC.Message message, TLRPC.MessageMedia media) {
+        if (PrivateMode.manualMediaOnly()) return 0;
         if (message == null || media instanceof TLRPC.TL_messageMediaStory) {
             return canPreloadStories() ? 2 : 0;
         }
@@ -1053,6 +1060,7 @@ public class DownloadController extends BaseController implements NotificationCe
     }
 
     public int getCurrentDownloadMask() {
+        if (PrivateMode.manualMediaOnly()) return 0;
         int networkType = ApplicationLoader.getAutodownloadNetworkType();
         if (networkType == StatsController.TYPE_WIFI) {
             if (!wifiPreset.enabled) {
@@ -1769,6 +1777,7 @@ public class DownloadController extends BaseController implements NotificationCe
     }
 
     public boolean canPreloadStories() {
+        if (PrivateMode.manualMediaOnly()) return false;
         Preset preset;
         int networkType = ApplicationLoader.getAutodownloadNetworkType();
         if (networkType == StatsController.TYPE_WIFI) {
