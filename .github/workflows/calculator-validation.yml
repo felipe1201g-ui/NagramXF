@@ -61,9 +61,10 @@ jobs:
       - name: Configure temporary test signing
         run: |
           set -euo pipefail
-          printf 'sdk.dir=%s\\n' "$ANDROID_HOME" > local.properties
+          printf 'sdk.dir=%s\n' "$ANDROID_HOME" > local.properties
+          rm -f TMessagesProj/release.keystore
           keytool -genkeypair -keystore TMessagesProj/release.keystore -storetype PKCS12 -alias validation -keyalg RSA -keysize 2048 -validity 3650 -storepass android -keypass android -dname "CN=Nagram XF Validation"
-          printf 'KEYSTORE_PASS=android\\nALIAS_NAME=validation\\nALIAS_PASS=android\\n' >> local.properties
+          printf 'KEYSTORE_PASS=android\nALIAS_NAME=validation\nALIAS_PASS=android\n' >> local.properties
           chmod +x gradlew
 
       - name: Build normal ARM64 debug APK
